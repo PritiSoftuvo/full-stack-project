@@ -1,10 +1,17 @@
 import React from 'react'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 const API_URL = import.meta.env.VITE_API_URL
 console.log('API URL:', import.meta.env.VITE_API_URL)
 
-const UserList = ({ users, fetchUsers, setSelectedUser }) => {
+const UserList = ({ users, fetchUsers }) => {
+  const navigate = useNavigate()
+
+  const selectUser = (id) => {
+    console.log('selectUser')
+    navigate(`/edit/${id}`)
+  }
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete?')) {
       await axios.delete(`${API_URL}/${id}`)
@@ -38,7 +45,7 @@ const UserList = ({ users, fetchUsers, setSelectedUser }) => {
           <p>
             <strong>Testing:</strong> {user.testing}
           </p>
-          <button onClick={() => setSelectedUser(user)}>Edit</button>
+          <button onClick={() => selectUser(user.id)}>Edit</button>
           <button onClick={() => handleDelete(user._id)}>Delete</button>
         </div>
       ))}
